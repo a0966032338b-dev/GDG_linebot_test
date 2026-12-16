@@ -19,6 +19,7 @@ load_dotenv()
 
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-3.1-flash-lite")
+
 # 從環境變數中讀取 LINE 的 Channel Access Token 和 Channel Secret
 line_token = os.getenv('LINE_TOKEN')
 line_secret = os.getenv('LINE_SECRET')
@@ -63,7 +64,7 @@ def handle_message(event: Event):
         user_message = event.message.text  # 使用者的訊息
         app.logger.info(f"收到的訊息: {user_message}")
 
-       response = model.generate_content(
+        response = model.generate_content(
             f"請一律使用臺灣繁體中文回答。\n\n{user_message}"
         )
         reply_text = response.text if response else "抱歉，我無法回答這個問題。"
